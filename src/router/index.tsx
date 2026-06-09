@@ -1,5 +1,5 @@
-import { lazy, Suspense } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { lazy, Suspense, useEffect } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import MainLayout from '../components/layout/MainLayout';
 import ErrorBoundary from '../components/ui/ErrorBoundary/ErrorBoundary';
 
@@ -31,9 +31,19 @@ function withErrorBoundary(Component: React.LazyExoticComponent<React.ComponentT
   );
 }
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
 export default function AppRouter() {
   return (
-    <Routes>
+    <>
+      <ScrollToTop />
+      <Routes>
       <Route element={<MainLayout />}>
         <Route index element={withErrorBoundary(HomePage)} />
         <Route path="dashboard" element={withErrorBoundary(DashboardPage)} />
@@ -46,5 +56,6 @@ export default function AppRouter() {
         <Route path="services" element={withErrorBoundary(ServicesPage)} />
       </Route>
     </Routes>
+    </>
   );
 }

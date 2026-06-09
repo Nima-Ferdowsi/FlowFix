@@ -20,37 +20,37 @@ export default function Footer() {
               >
                 <span className="material-symbols-outlined text-sm">public</span>
               </a>
-              <a
-                href="#"
+              <Link
+                to="/reviews"
                 className="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center hover:bg-primary hover:text-white transition-colors"
-                aria-label="Social media"
+                aria-label="Reviews"
               >
                 <span className="material-symbols-outlined text-sm">thumb_up</span>
-              </a>
+              </Link>
             </div>
           </div>
           <div>
             <h5 className="font-title-lg text-title-lg text-on-surface mb-6">Services</h5>
             <ul className="space-y-4">
               <li>
-                <a href="#" className="text-on-surface-variant hover:text-primary transition-colors">
+                <Link to="/services" className="text-on-surface-variant hover:text-primary transition-colors">
                   Emergency Repair
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#" className="text-on-surface-variant hover:text-primary transition-colors">
+                <Link to="/services" className="text-on-surface-variant hover:text-primary transition-colors">
                   Drain Cleaning
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#" className="text-on-surface-variant hover:text-primary transition-colors">
+                <Link to="/services" className="text-on-surface-variant hover:text-primary transition-colors">
                   Water Filtration
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#" className="text-on-surface-variant hover:text-primary transition-colors">
+                <Link to="/services" className="text-on-surface-variant hover:text-primary transition-colors">
                   Sewer Line Repair
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -58,24 +58,14 @@ export default function Footer() {
             <h5 className="font-title-lg text-title-lg text-on-surface mb-6">Company</h5>
             <ul className="space-y-4">
               <li>
-                <a href="#" className="text-on-surface-variant hover:text-primary transition-colors">
+                <Link to="/about" className="text-on-surface-variant hover:text-primary transition-colors">
                   About Us
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#" className="text-on-surface-variant hover:text-primary transition-colors">
+                <Link to="/reviews" className="text-on-surface-variant hover:text-primary transition-colors">
                   Reviews
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-on-surface-variant hover:text-primary transition-colors">
-                  Service Areas
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-on-surface-variant hover:text-primary transition-colors">
-                  Careers
-                </a>
+                </Link>
               </li>
             </ul>
           </div>

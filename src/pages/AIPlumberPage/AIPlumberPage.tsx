@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useGeminiChat } from '../../hooks/useGeminiChat';
 import EmergencyBar from '../../components/layout/EmergencyBar';
 import { quickActions, aiPlumberNavItems, aiFooterColumns } from '../../data/ai-plumber';
+import Footer from '../../components/layout/Footer';
 
 function formatTime() {
   return new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
@@ -215,30 +216,7 @@ export default function AIPlumberPage() {
         </aside>
       </main>
 
-      <footer className="w-full py-stack-lg bg-surface-container-lowest border-t border-outline-variant/30 mt-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-          <div className="md:col-span-1">
-            <span className="font-headline-md-mobile text-headline-md-mobile font-black text-on-surface">FlowFix</span>
-            <p className="mt-4 text-on-surface-variant text-body-md">
-              &copy; 2024 FlowFix Plumbing. Licensed &amp; Insured.
-            </p>
-          </div>
-          {aiFooterColumns.map((col) => (
-            <div key={col.title} className="space-y-4">
-              <h4 className="font-bold text-primary">{col.title}</h4>
-              <ul className="space-y-2">
-                {col.links.map((link) => (
-                  <li key={link}>
-                    <a href="#" className="text-on-surface-variant hover:text-tertiary transition-colors font-body-md">
-                      {link}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </footer>
+    <Footer/>
 
       <button
         className="fixed bottom-6 right-6 z-[100] md:hidden bg-tertiary text-on-tertiary w-14 h-14 rounded-full flex items-center justify-center shadow-2xl emergency-pulse"

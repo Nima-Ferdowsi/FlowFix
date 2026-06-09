@@ -7,6 +7,7 @@ export interface ServiceCard {
   price: string;
   badge: string | null;
   badgeColor: string;
+  category: 'all' | 'residential' | 'commercial';
 }
 
 export const servicesPageCards: ServiceCard[] = [
@@ -19,6 +20,7 @@ export const servicesPageCards: ServiceCard[] = [
     price: '$189',
     badge: 'POPULAR',
     badgeColor: 'bg-tertiary-container text-on-tertiary-container',
+    category: 'residential',
   },
   {
     icon: 'handyman',
@@ -29,6 +31,7 @@ export const servicesPageCards: ServiceCard[] = [
     price: '$249',
     badge: null,
     badgeColor: '',
+    category: 'residential',
   },
   {
     icon: 'water_damage',
@@ -39,5 +42,6 @@ export const servicesPageCards: ServiceCard[] = [
     price: '$325',
     badge: null,
     badgeColor: '',
+    category: 'commercial',
   },
 ];
