@@ -7,6 +7,7 @@ import EmergencyBar from '../../components/layout/EmergencyBar';
 import Footer from '../../components/layout/Footer';
 import MobileMenu from '../../components/ui/MobileMenu/MobileMenu';
 import { bookableServices, timeSlots, stepLabels, navLinks } from '../../data/book-service';
+import Navbar from '../../components/layout/Navbar';
 
 const bookingSchema = z.object({
   service: z.string().min(1, 'Please select a service'),
@@ -94,42 +95,8 @@ export default function BookServicePage() {
 
   return (
     <>
-      <nav className="sticky top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/20 shadow-sm">
-        <div className="flex items-center justify-between px-6 py-4 w-full max-w-container-max mx-auto">
-          <div className="flex items-center gap-2">
-            <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center shadow-lg">
-              <span className="material-symbols-outlined text-white" style={{ fontVariationSettings: "'FILL' 1" }}>
-                water_drop
-              </span>
-            </div>
-            <Link to="/" className="font-headline-md text-headline-md font-bold text-primary tracking-tight">
-              FlowFix
-            </Link>
-          </div>
-          <div className="hidden md:flex items-center space-x-8">
-                  {['Services', 'Reviews', 'About'].map((l) => (
-              <a key={l} href="#" className="text-on-surface-variant hover:text-primary transition-colors font-body-md">
-                {l}
-              </a>
-            ))}
-          </div>
-          <div className="flex items-center space-x-3">
-            <span className="hidden lg:block text-primary font-semibold">(800) FLOW-FIX</span>
-            <button className="bg-primary text-white px-6 py-2.5 rounded-lg font-semibold hover:bg-primary/90 transition-all active:scale-95">
-              Book Now
-            </button>
-            <button
-              onClick={() => setMenuOpen(true)}
-              className="md:hidden w-10 h-10 flex items-center justify-center rounded-lg hover:bg-surface-container transition-colors"
-              aria-label="Open menu"
-              type="button"
-            >
-              <span className="material-symbols-outlined text-on-surface text-2xl">menu</span>
-            </button>
-          </div>
-        </div>
-      </nav>
-      <MobileMenu isOpen={menuOpen} onClose={() => setMenuOpen(false)} links={navLinks} />
+       <Navbar emergencyVisible={false} />
+ 
 
       <main className="pt-8 pb-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
