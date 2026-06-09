@@ -1,30 +1,59 @@
 import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod/v4';
+import { zodResolver } from '@hookform/resolvers/zod';
 import EmergencyBar from '../../components/layout/EmergencyBar';
 import Navbar from '../../components/layout/Navbar';
 import Footer from '../../components/layout/Footer';
 import ChatWidget from '../../components/ui/ChatWidget';
 import { initialReviews, tagColors } from '../../data/reviews';
 
+const tags = ['All Reviews', ...Array.from(new Set(initialReviews.map((r) => r.tag)))];
+
+const reviewSchema = z.object({
+  stars: z.number().min(1, 'Please select a rating'),
+  name: z.string().trim().min(2, 'Name must be at least 2 characters').max(50, 'Name is too long'),
+  service: z.string().trim().min(1, 'Please select a service'),
+  review: z.string().trim().min(10, 'Review must be at least 10 characters').max(1000, 'Review is too long'),
+});
+
+type ReviewForm = z.infer<typeof reviewSchema>;
+
 export default function ReviewPage() {
   const [showEmergency, setShowEmergency] = useState(true);
+  const [activeTag, setActiveTag] = useState('All Reviews');
   const [reviews, setReviews] = useState(initialReviews);
   const [modalOpen, setModalOpen] = useState(false);
-  const [form, setForm] = useState({ stars: 0, name: '', service: '', review: '' });
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!form.stars || !form.name.trim() || !form.service.trim() || !form.review.trim()) return;
+  const {
+    register,
+    handleSubmit,
+    watch,
+    setValue,
+    reset,
+    formState: { errors },
+  } = useForm<ReviewForm>({
+    resolver: zodResolver(reviewSchema),
+    defaultValues: { stars: 0, name: '', service: '', review: '' },
+  });
+
+  const stars = watch('stars');
+
+  const filteredReviews =
+    activeTag === 'All Reviews' ? reviews : reviews.filter((r) => r.tag === activeTag);
+
+  const onSubmit = (data: ReviewForm) => {
     const newReview = {
-      stars: form.stars,
+      stars: data.stars,
       time: 'Just now',
-      text: `"${form.review}"`,
-      name: form.name.trim(),
-      tag: form.service.trim(),
+      text: `"${data.review}"`,
+      name: data.name,
+      tag: data.service,
       tagColor: tagColors[reviews.length % tagColors.length],
       src: '',
     };
     setReviews([newReview, ...reviews]);
-    setForm({ stars: 0, name: '', service: '', review: '' });
+    reset();
     setModalOpen(false);
   };
 
@@ -130,20 +159,21 @@ export default function ReviewPage() {
         <section className="py-stack-lg px-margin-mobile md:px-margin-desktop bg-surface-container-lowest">
           <div className="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-gutter">
             <div className="flex flex-wrap gap-2">
-              <button className="px-6 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md">
-                All Reviews
-              </button>
-              <button className="px-6 py-2 rounded-full bg-surface-container hover:bg-outline-variant/30 transition-colors font-label-md text-label-md text-on-surface-variant">
-                Emergency Repair
-              </button>
-              <button className="px-6 py-2 rounded-full bg-surface-container hover:bg-outline-variant/30 transition-colors font-label-md text-label-md text-on-surface-variant">
-                Water Heater
-              </button>
-              <button className="px-6 py-2 rounded-full bg-surface-container hover:bg-outline-variant/30 transition-colors font-label-md text-label-md text-on-surface-variant">
-                Installation
-              </button>
+              {tags.map((tag) => (
+                <button
+                  key={tag}
+                  onClick={() => setActiveTag(tag)}
+                  className={`px-6 py-2 rounded-full font-label-md text-label-md transition-colors ${
+                    activeTag === tag
+                      ? 'bg-primary text-on-primary'
+                      : 'bg-surface-container text-on-surface-variant hover:bg-outline-variant/30'
+                  }`}
+                >
+                  {tag}
+                </button>
+              ))}
             </div>
-            <div className="relative w-full md:w-80">
+            {/* <div className="relative w-full md:w-80">
               <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">
                 search
               </span>
@@ -152,13 +182,13 @@ export default function ReviewPage() {
                 placeholder="Search reviews..."
                 type="text"
               />
-            </div>
+            </div> */}
           </div>
         </section>
 
         <section className="py-section-padding px-margin-mobile md:px-margin-desktop">
           <div className="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
-            {reviews.map((review, index) => (
+            {filteredReviews.map((review, index) => (
               <div
                 key={index}
                 className={`glass-card p-8 rounded-2xl border ${
@@ -279,14 +309,14 @@ export default function ReviewPage() {
             <div className="flex items-center justify-between px-5 py-4 sm:p-5 border-b border-outline-variant/20 shrink-0">
               <h2 className="font-headline-md text-headline-md-mobile sm:text-headline-md">Leave a Review</h2>
               <button
-                onClick={() => setModalOpen(false)}
+                onClick={() => { setModalOpen(false); reset(); }}
                 className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface-container transition-colors"
                 aria-label="Close modal"
               >
                 <span className="material-symbols-outlined">close</span>
               </button>
             </div>
-            <form onSubmit={handleSubmit} className="overflow-y-auto p-5 sm:p-6 space-y-4 sm:space-y-5">
+            <form onSubmit={handleSubmit(onSubmit)} className="overflow-y-auto p-5 sm:p-6 space-y-4 sm:space-y-5">
               <div>
                 <label className="font-label-md text-label-md text-on-surface-variant mb-2 block">Rating</label>
                 <div className="flex gap-1">
@@ -294,14 +324,14 @@ export default function ReviewPage() {
                     <button
                       key={s}
                       type="button"
-                      onClick={() => setForm({ ...form, stars: s })}
+                      onClick={() => setValue('stars', s, { shouldValidate: true })}
                       className="text-3xl transition-colors"
                     >
                       <span
                         className="material-symbols-outlined"
                         style={{
-                          fontVariationSettings: `'FILL' ${s <= form.stars ? 1 : 0}`,
-                          color: s <= form.stars ? '#8e3c00' : '#c3c6d7',
+                          fontVariationSettings: `'FILL' ${s <= stars ? 1 : 0}`,
+                          color: s <= stars ? '#8e3c00' : '#c3c6d7',
                         }}
                       >
                         star
@@ -309,6 +339,7 @@ export default function ReviewPage() {
                     </button>
                   ))}
                 </div>
+                {errors.stars && <p className="text-error text-sm mt-1 font-label-md">{errors.stars.message}</p>}
               </div>
               <div>
                 <label htmlFor="name" className="font-label-md text-label-md text-on-surface-variant mb-2 block">
@@ -316,12 +347,11 @@ export default function ReviewPage() {
                 </label>
                 <input
                   id="name"
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl border border-outline-variant bg-white focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+                  {...register('name')}
+                  className={`w-full px-4 py-3 rounded-xl border bg-white focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all ${errors.name ? 'border-error' : 'border-outline-variant'}`}
                   placeholder="e.g. John D."
-                  required
                 />
+                {errors.name && <p className="text-error text-sm mt-1 font-label-md">{errors.name.message}</p>}
               </div>
               <div>
                 <label htmlFor="service" className="font-label-md text-label-md text-on-surface-variant mb-2 block">
@@ -329,10 +359,8 @@ export default function ReviewPage() {
                 </label>
                 <select
                   id="service"
-                  value={form.service}
-                  onChange={(e) => setForm({ ...form, service: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl border border-outline-variant bg-white focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
-                  required
+                  {...register('service')}
+                  className={`w-full px-4 py-3 rounded-xl border bg-white focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all ${errors.service ? 'border-error' : 'border-outline-variant'}`}
                 >
                   <option value="">Select a service</option>
                   <option value="Emergency Repair">Emergency Repair</option>
@@ -344,6 +372,7 @@ export default function ReviewPage() {
                   <option value="Smart Installation">Smart Installation</option>
                   <option value="Commercial Service">Commercial Service</option>
                 </select>
+                {errors.service && <p className="text-error text-sm mt-1 font-label-md">{errors.service.message}</p>}
               </div>
               <div>
                 <label htmlFor="review" className="font-label-md text-label-md text-on-surface-variant mb-2 block">
@@ -351,18 +380,17 @@ export default function ReviewPage() {
                 </label>
                 <textarea
                   id="review"
-                  value={form.review}
-                  onChange={(e) => setForm({ ...form, review: e.target.value })}
+                  {...register('review')}
                   rows={4}
-                  className="w-full px-4 py-3 rounded-xl border border-outline-variant bg-white focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all resize-none"
-                  placeholder="Share your experience..."
-                  required
+                  className={`w-full px-4 py-3 rounded-xl border bg-white focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all resize-none ${errors.review ? 'border-error' : 'border-outline-variant'}`}
+                  placeholder="Share your experience at least 10 characters..."
                 />
+                {errors.review && <p className="text-error text-sm mt-1 font-label-md">{errors.review.message}</p>}
               </div>
               <div className="flex gap-3 pt-2">
                 <button
                   type="button"
-                  onClick={() => setModalOpen(false)}
+                  onClick={() => { setModalOpen(false); reset(); }}
                   className="flex-1 py-3 rounded-xl border border-outline-variant font-semibold text-on-surface-variant hover:bg-surface-container transition-colors"
                 >
                   Cancel
