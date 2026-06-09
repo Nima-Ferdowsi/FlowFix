@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useGeminiChat } from '../../hooks/useGeminiChat';
 import EmergencyBar from '../../components/layout/EmergencyBar';
-import { quickActions, aiPlumberNavItems, aiFooterColumns } from '../../data/ai-plumber';
+import Navbar from '../../components/layout/Navbar';
+import { quickActions } from '../../data/ai-plumber';
 import Footer from '../../components/layout/Footer';
 
 function formatTime() {
@@ -40,36 +41,7 @@ export default function AIPlumberPage() {
     <>
           {showEmergency && <EmergencyBar onClose={() => setShowEmergency(false)} />}
     
-      <header className="sticky top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/20 shadow-sm">
-        <nav className="flex items-center justify-between px-6 py-4 w-full max-w-container-max mx-auto">
-          <div className="flex items-center gap-2">
-            <Link to="/" className="font-headline-md text-headline-md font-bold text-primary tracking-tight">
-              FlowFix
-            </Link>
-            <span className="bg-primary-container/20 text-primary px-2 py-0.5 rounded-full text-label-md font-label-md">
-              AI FixBot
-            </span>
-          </div>
-          <div className="hidden md:flex items-center space-x-8">
-            {aiPlumberNavItems.map((l) => (
-              <a key={l} href="#" className="text-on-surface-variant hover:text-primary transition-colors font-body-md">
-                {l}
-              </a>
-            ))}
-          </div>
-          <div className="flex items-center gap-4">
-            <a href="tel:800FLOWFIX" className="hidden sm:block text-primary font-semibold">
-              (800) FLOW-FIX
-            </a>
-            <Link
-              to="/book"
-              className="bg-primary text-on-primary px-6 py-2.5 rounded-lg font-label-md hover:opacity-90 transition-all scale-95 active:scale-90"
-            >
-              Book Now
-            </Link>
-          </div>
-        </nav>
-      </header>
+      <Navbar showAiBadge />
 
       <main className="flex-grow flex flex-col md:flex-row w-full max-w-container-max mx-auto md:p-6 gap-6 overflow-hidden">
         <section className="flex-grow flex flex-col md:h-[calc(100vh-160px)] px-margin-mobile md:px-0">

@@ -512,10 +512,10 @@ export default function BookServicePage() {
               </div>
             </div>
             <Link
-              to="/dashboard2"
+              to="/"
               className="block w-full bg-primary text-white py-4 rounded-xl font-bold text-title-lg hover:shadow-xl transition-all text-center"
             >
-              Track Arrival
+              Go Back To Home Page
             </Link>
             <a href="#" className="block text-primary font-semibold">
               Need to cancel? Call us now

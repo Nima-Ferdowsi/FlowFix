@@ -95,7 +95,7 @@ export default function Footer() {
             </ul>
           </div>
         </div>
-        <div className="pt-8 border-t border-outline-variant/20 flex flex-col md:flex-row justify-between items-center gap-4">
+        {/* <div className="pt-8 border-t border-outline-variant/20 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-on-surface-variant font-body-md">&copy; 2024 FlowFix Plumbing. Licensed &amp; Insured.</p>
           <div className="flex gap-6 text-label-md text-on-surface-variant">
             <a href="#" className="hover:text-primary transition-colors">
@@ -105,7 +105,7 @@ export default function Footer() {
               Terms of Service
             </a>
           </div>
-        </div>
+        </div> */}
       </div>
     </footer>
   );

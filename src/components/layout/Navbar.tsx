@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import MobileMenu from '../ui/MobileMenu/MobileMenu';
 
 interface NavbarProps {
   emergencyVisible?: boolean;
+  showAiBadge?: boolean;
 }
 
 const navLinks = [
@@ -13,7 +14,8 @@ const navLinks = [
   { label: 'AI Plumber', to: '/ai' },
 ];
 
-export default function Navbar({ emergencyVisible = true }: NavbarProps) {
+export default function Navbar({ emergencyVisible = true, showAiBadge = false }: NavbarProps) {
+  const { pathname } = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -31,22 +33,27 @@ export default function Navbar({ emergencyVisible = true }: NavbarProps) {
         }`}
       >
         <div className="flex items-center justify-between px-6 py-4 w-full max-w-container-max mx-auto">
-          <Link to="/" className="font-headline-md text-headline-md font-bold text-primary tracking-tight">
-            FlowFix
-          </Link>
-          <div className="hidden md:flex items-center space-x-8">
-            {navLinks.slice(0, -1).map((link) => (
+          <div className="flex items-center gap-2">
+            <Link to="/" className="font-headline-md text-headline-md font-bold text-primary tracking-tight">
+              FlowFix
+            </Link>
+            {showAiBadge && (
+              <span className="bg-primary-container/20 text-primary px-2 py-0.5 rounded-full text-label-md font-label-md">
+                <span className="lg:hidden">AI</span>
+                <span className="hidden lg:inline">AI FixBot</span>
+              </span>
+            )}
+          </div>
+          <div className="hidden lg:flex items-center space-x-8">
+            {navLinks.map((link) => (
               <Link
                 key={link.label}
                 to={link.to}
-                className="text-on-surface-variant hover:text-primary transition-colors"
+                className={`transition-colors ${pathname === link.to ? 'text-primary font-semibold' : 'text-on-surface-variant hover:text-primary'}`}
               >
                 {link.label}
               </Link>
             ))}
-            <Link to="/ai" className="text-on-surface-variant hover:text-primary transition-colors">
-              AI Plumber
-            </Link>
           </div>
           <div className="flex items-center space-x-3">
             <a
@@ -63,7 +70,7 @@ export default function Navbar({ emergencyVisible = true }: NavbarProps) {
             </Link>
             <button
               onClick={() => setMenuOpen(true)}
-              className="md:hidden w-10 h-10 flex items-center justify-center rounded-lg hover:bg-surface-container transition-colors"
+              className="lg:hidden w-10 h-10 flex items-center justify-center rounded-lg hover:bg-surface-container transition-colors"
               aria-label="Open menu"
               type="button"
             >
