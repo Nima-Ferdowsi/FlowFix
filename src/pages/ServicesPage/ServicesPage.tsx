@@ -12,6 +12,10 @@ export default function ServicesPage() {
   const navigate = useNavigate();
   const [showEmergency, setShowEmergency] = useState(true);
 
+  const [activeTab, setActiveTab] = useState<'all' | 'residential' | 'commercial'>('all');
+
+  const filteredServices = activeTab === 'all' ? services : services.filter((s) => s.category === activeTab);
+
   const scrollToServices = () => {
     document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -75,20 +79,24 @@ export default function ServicesPage() {
                   Precision solutions for residential and commercial needs.
                 </p>
               </div>
-              <div className="flex p-1.5 bg-surface-container-highest rounded-xl gap-1">
-                <button className="px-6 py-2 rounded-lg bg-white shadow-sm font-semibold text-primary transition-all">
-                  All
-                </button>
-                <button className="px-6 py-2 rounded-lg hover:bg-white/50 transition-all font-medium text-on-surface-variant">
-                  Residential
-                </button>
-                <button className="px-6 py-2 rounded-lg hover:bg-white/50 transition-all font-medium text-on-surface-variant">
-                  Commercial
-                </button>
+              <div className="flex self-center md:self-auto p-1.5 bg-surface-container-highest rounded-xl gap-1">
+                {(['all', 'residential', 'commercial'] as const).map((tab) => (
+                  <button
+                    key={tab}
+                    onClick={() => setActiveTab(tab)}
+                    className={`px-6 py-2 rounded-lg font-semibold transition-all capitalize ${
+                      activeTab === tab
+                        ? 'bg-white shadow-sm text-primary'
+                        : 'text-on-surface-variant hover:bg-white/50 font-medium'
+                    }`}
+                  >
+                    {tab === 'all' ? 'All' : tab}
+                  </button>
+                ))}
               </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {services.map((service) => (
+              {filteredServices.map((service) => (
                 <div
                   key={service.title}
                   className="group bg-white rounded-2xl p-8 border border-outline-variant/30 shadow-sm hover:shadow-xl transition-all duration-300 relative overflow-hidden"
@@ -122,6 +130,7 @@ export default function ServicesPage() {
                   </div>
                 </div>
               ))}
+              {(activeTab === 'all' || activeTab === 'commercial') && (
               <div className="group bg-white rounded-2xl p-8 border border-outline-variant/30 shadow-sm hover:shadow-xl transition-all duration-300 lg:col-span-2 overflow-hidden relative">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center h-full">
                   <div>
@@ -137,7 +146,7 @@ export default function ServicesPage() {
                     </p>
                     <div className="flex items-center gap-6">
                       <p className="font-semibold text-primary">Quotes by Project</p>
-                      <button className="bg-primary text-on-primary px-6 py-2 rounded-lg text-label-md font-bold">
+                      <button  onClick={() => navigate('/book')} className="bg-primary text-on-primary px-6 py-2 rounded-lg text-label-md font-bold">
                         Inquire
                       </button>
                     </div>
@@ -151,6 +160,8 @@ export default function ServicesPage() {
                   </div>
                 </div>
               </div>
+              )}
+              {(activeTab === 'all' || activeTab === 'residential') && (
               <div className="group bg-white rounded-2xl p-8 border border-outline-variant/30 shadow-sm hover:shadow-xl transition-all duration-300">
                 <div className="h-14 w-14 rounded-xl bg-tertiary-container/10 flex items-center justify-center mb-6 transition-transform group-hover:scale-110">
                   <span className="material-symbols-outlined text-tertiary text-3xl">thermometer</span>
@@ -172,6 +183,7 @@ export default function ServicesPage() {
                   </button>
                 </div>
               </div>
+              )}
             </div>
           </div>
         </section>
