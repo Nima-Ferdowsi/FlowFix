@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import EmergencyBar from '../../components/layout/EmergencyBar';
 import Navbar from '../../components/layout/Navbar';
 import Footer from '../../components/layout/Footer';
@@ -8,7 +9,12 @@ import { servicesPageCards } from '../../data/services-page';
 const services = servicesPageCards;
 
 export default function ServicesPage() {
+  const navigate = useNavigate();
   const [showEmergency, setShowEmergency] = useState(true);
+
+  const scrollToServices = () => {
+    document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
     <>
@@ -30,7 +36,7 @@ export default function ServicesPage() {
                 engineering for every pipe in your property.
               </p>
               <div className="flex flex-wrap gap-4">
-                <button className="bg-primary text-on-primary px-8 py-4 rounded-lg font-semibold flex items-center gap-2 transition-all hover:shadow-lg active:scale-95">
+                <button onClick={scrollToServices} className="bg-primary text-on-primary px-8 py-4 rounded-lg font-semibold flex items-center gap-2 transition-all hover:shadow-lg active:scale-95">
                   View All Services <span className="material-symbols-outlined">arrow_downward</span>
                 </button>
                 <button className="bg-tertiary-container text-on-tertiary-container px-8 py-4 rounded-lg font-semibold emergency-pulse flex items-center gap-2">
@@ -110,7 +116,7 @@ export default function ServicesPage() {
                       </p>
                       <p className="font-display-lg text-[24px] text-primary">{service.price}</p>
                     </div>
-                    <button className="h-12 w-12 rounded-full border border-primary text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+                    <button onClick={() => navigate('/book')} className="h-12 w-12 rounded-full border border-primary text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-all">
                       <span className="material-symbols-outlined">arrow_forward</span>
                     </button>
                   </div>
@@ -161,7 +167,7 @@ export default function ServicesPage() {
                     </p>
                     <p className="font-display-lg text-[24px] text-primary">$499</p>
                   </div>
-                  <button className="h-12 w-12 rounded-full border border-primary text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+                  <button onClick={() => navigate('/book')} className="h-12 w-12 rounded-full border border-primary text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-all">
                     <span className="material-symbols-outlined">arrow_forward</span>
                   </button>
                 </div>
