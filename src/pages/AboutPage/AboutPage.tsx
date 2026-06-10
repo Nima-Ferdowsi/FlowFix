@@ -255,18 +255,7 @@ export default function AboutPage() {
         </section>
       </main>
 
-      <div className="fixed bottom-8 right-8 z-[100] group">
-        <button className="bg-tertiary text-on-tertiary flex items-center gap-3 px-6 py-4 rounded-full shadow-2xl emergency-pulse hover:scale-105 active:scale-95 transition-all duration-300">
-          <span
-            className="material-symbols-outlined animate-pulse"
-            style={{ fontVariationSettings: "'FILL' 1" }}
-          >
-            e911_emergency
-          </span>
-          <span className="font-bold tracking-tight">EMERGENCY SOS</span>
-        </button>
-      </div>
-
+     
       <Footer />
       <ChatWidget />
     </>

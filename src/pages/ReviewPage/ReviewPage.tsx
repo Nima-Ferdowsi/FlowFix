@@ -296,12 +296,7 @@ export default function ReviewPage() {
         </section>
       </main>
 
-      <div className="fixed bottom-8 right-8 z-[60]">
-        <button className="bg-tertiary text-on-tertiary px-6 py-4 rounded-full shadow-2xl flex items-center gap-3 font-bold animate-pulse hover:scale-105 active:scale-95 transition-all">
-          <span className="material-symbols-outlined">call</span>
-          EMERGENCY CALL
-        </button>
-      </div>
+     
 
       {modalOpen && (
         <div className="fixed inset-0 z-[200] flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-sm p-0 sm:p-4">

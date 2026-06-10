@@ -169,10 +169,10 @@ export default function AIPlumberPage() {
             </span>
             Call Plumber
           </button>
-          <button className="w-full border-2 border-primary text-primary py-4 rounded-xl font-title-lg flex items-center justify-center gap-2 hover:bg-primary/5 transition-all">
+          {/* <button className="w-full border-2 border-primary text-primary py-4 rounded-xl font-title-lg flex items-center justify-center gap-2 hover:bg-primary/5 transition-all">
             <span className="material-symbols-outlined">support_agent</span>
             Talk to Human
-          </button>
+          </button> */}
           <div className="mt-8 pt-8 border-t border-outline-variant">
             <div className="bg-secondary-container/30 p-4 rounded-xl">
               <p className="font-label-md text-on-secondary-container mb-2 flex items-center gap-2">
@@ -190,14 +190,7 @@ export default function AIPlumberPage() {
 
     <Footer/>
 
-      <button
-        className="fixed bottom-6 right-6 z-[100] md:hidden bg-tertiary text-on-tertiary w-14 h-14 rounded-full flex items-center justify-center shadow-2xl emergency-pulse"
-        aria-label="Emergency"
-      >
-        <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>
-          sos
-        </span>
-      </button>
+     
     </>
   );
 }

@@ -66,7 +66,7 @@ export default function Navbar({ emergencyVisible = true, showAiBadge = false }:
               to="/book"
               className="bg-primary text-on-primary px-6 py-2 rounded-lg font-semibold hover:bg-primary-container transition-all scale-95 active:scale-90"
             >
-              Book Now
+             {showAiBadge?'Book':'Book Now'}
             </Link>
             <button
               onClick={() => setMenuOpen(true)}
